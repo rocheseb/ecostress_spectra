@@ -104,6 +104,7 @@ class SpectralPlotter:
         aggregate: bool = True,
         show_std: bool = True,
         wavelength_bins: int = 500,
+        legend_title: str | None = None,
         **line_kwargs,
     ) -> plt.Axes:
         """
@@ -146,6 +147,7 @@ class SpectralPlotter:
                 unit=unit,
                 show_std=show_std,
                 wavelength_bins=wavelength_bins,
+                legend_title=legend_title,
                 **line_kwargs,
             )
         return self._plot_individual(
@@ -154,6 +156,7 @@ class SpectralPlotter:
             filter_by=filter_by,
             ax=ax,
             unit=unit,
+            legend_title=legend_title,
             **line_kwargs,
         )
 
@@ -166,6 +169,7 @@ class SpectralPlotter:
         filter_by=None,
         ax: plt.Axes = None,
         unit: str = "Reflectance",
+        legend_title: str | None = None,
         **line_kwargs,
     ) -> plt.Axes:
         """One raw line per ``source_file``."""
@@ -184,7 +188,9 @@ class SpectralPlotter:
         ax.set_ylabel(unit)
         ax.set_title(_build_title(key=key, filter_by=filter_by, n_files=len(files)))
         ax.grid(True, alpha=0.3)
-        _fit_outside_legend(ax, n_entries=len(files), title="source_file")
+        _fit_outside_legend(
+            ax, n_entries=len(files), title="source_file" if legend_title is None else legend_title
+        )
         return ax
 
     def _plot_aggregate(
@@ -197,6 +203,7 @@ class SpectralPlotter:
         unit: str = "Reflectance",
         show_std: bool = True,
         wavelength_bins: int = 500,
+        legend_title: str | None = None,
         **line_kwargs,
     ) -> plt.Axes:
         """Binned mean ± std, optionally split by *group_by*."""
@@ -258,7 +265,9 @@ class SpectralPlotter:
             )
         )
         ax.grid(True, alpha=0.3)
-        _fit_outside_legend(ax, n_entries=len(groups), title=group_by)
+        _fit_outside_legend(
+            ax, n_entries=len(groups), title=group_by if legend_title is None else legend_title
+        )
         return ax
 
     @staticmethod
