@@ -23,5 +23,5 @@ Zoomed in on NIR windows with absorption from $CO_2$, $CH_4$, and $O_2$
 
 ## Usage
 
-See the [example notebook](notebooks/example.ipynb)
+See the [example notebook](notebooks/ecostress_spectra.ipynb)
 
